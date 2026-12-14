@@ -3661,3 +3661,569 @@ body {
     margin-top: 32px;
   }
 }
+
+/* ==========================================================================
+   Main Site Theme Alignment (charmlynn.github.io — Mineral Paper Light)
+   Calm architectural paper canvas, deep ink primaries, zero saturated green.
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #F7F7F5;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFEFED;
+  --bg-elevated: rgba(247, 247, 245, 0.92);
+
+  --ink: #141716;
+  --ink-2: #454B48;
+  --ink-3: #6B736F;
+  --ink-faint: #9AA29E;
+
+  --primary: #141716;
+  --primary-hover: #2B302E;
+  --primary-light: #EFEFED;
+  --primary-glow: rgba(20, 23, 22, 0.06);
+  --accent: #3F5E55;
+  --accent-soft: rgba(20, 23, 22, 0.045);
+  --accent-border: rgba(20, 23, 22, 0.14);
+  --accent-gradient: linear-gradient(180deg, #1F2422 0%, #141716 100%);
+  --accent-gradient-hover: linear-gradient(180deg, #2B302E 0%, #1D211F 100%);
+
+  --bg: #F7F7F5;
+  --bg-alt: #EFEFED;
+  --paper: #F7F7F5;
+  --panel: #EFEFED;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --surface-dark: #161817;
+
+  --text-main: #141716;
+  --text-secondary: #454B48;
+  --text-muted: #6B736F;
+
+  --rule: rgba(20, 23, 22, 0.16);
+  --rule-soft: rgba(20, 23, 22, 0.085);
+  --border: rgba(20, 23, 22, 0.085);
+  --border-light: rgba(20, 23, 22, 0.055);
+  --border-card: rgba(20, 23, 22, 0.085);
+  --border-active: #141716;
+
+  --shadow-sm: 0 1px 2px rgba(20, 23, 22, 0.03);
+  --shadow-md: 0 1px 2px rgba(20, 23, 22, 0.03), 0 8px 24px -8px rgba(20, 23, 22, 0.05);
+  --shadow-lg: 0 2px 4px rgba(20, 23, 22, 0.04), 0 14px 32px -10px rgba(20, 23, 22, 0.08);
+  --shadow-btn: 0 1px 2px rgba(20, 23, 22, 0.10);
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  font-family: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+/* Subtle architectural top dot grid matching charmlynn.github.io */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 300px;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(var(--ink) 0.75px, transparent 0.75px);
+  background-size: 24px 24px;
+  opacity: 0.035;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+::selection {
+  background-color: rgba(20, 23, 22, 0.09);
+  color: var(--ink);
+}
+
+/* Remove old colored mesh glow if present */
+.ambient-glow {
+  display: none !important;
+}
+
+/* Nav Bar */
+.nav {
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--rule-soft);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.brand {
+  color: var(--ink);
+}
+
+.brand-icon {
+  border: 1px solid var(--rule-soft);
+}
+
+.nav-links a {
+  color: var(--ink-3);
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+  background: rgba(20, 23, 22, 0.045);
+}
+
+.lang-toggle {
+  color: var(--ink-3);
+  border: 1px solid transparent;
+}
+
+.lang-toggle:hover {
+  color: var(--ink);
+  background: rgba(20, 23, 22, 0.045);
+}
+
+/* Primary & Secondary Buttons — Architectural Ink & Paper (no saturated green) */
+.btn-nav-install {
+  background: var(--ink);
+  color: #FFFFFF !important;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: var(--shadow-btn);
+}
+
+.btn-nav-install:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  box-shadow: 0 2px 6px rgba(20, 23, 22, 0.16);
+}
+
+.btn-primary {
+  background: var(--ink) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--ink) !important;
+  box-shadow: var(--shadow-btn);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+  box-shadow: 0 4px 12px rgba(20, 23, 22, 0.16);
+}
+
+.btn-primary:active {
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-edge {
+  background: var(--bg-surface);
+  color: var(--ink) !important;
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-edge:hover {
+  background: var(--bg-subtle);
+  border-color: rgba(20, 23, 22, 0.28);
+  color: var(--ink) !important;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-quiet {
+  color: var(--ink-3);
+}
+
+.btn-quiet:hover {
+  color: var(--ink);
+  background: var(--bg-subtle);
+}
+
+/* Hero Card */
+.hero-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--rule-soft);
+  box-shadow: var(--shadow-lg);
+}
+
+.hc-brand i {
+  background: var(--ink-3);
+}
+
+.hc-a code {
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+.hc-btn {
+  border: 1px solid var(--rule-soft);
+  color: var(--ink-2);
+  background: var(--bg-surface);
+}
+
+.hc-btn-brand {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+.hc-toast {
+  border: 1px solid var(--rule-soft);
+  background: var(--bg-canvas);
+  color: var(--ink-2);
+}
+
+.hc-check {
+  color: var(--accent);
+}
+
+.hc-toast em {
+  color: var(--ink-3);
+}
+
+/* Surfaces & Product Fragments */
+.surface {
+  background: var(--bg-surface);
+  border: 1px solid var(--rule-soft);
+  box-shadow: var(--shadow-sm);
+}
+
+.surface:hover {
+  border-color: var(--rule);
+  box-shadow: var(--shadow-lift);
+}
+
+.surface-frag {
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.frag-multi,
+.frag-chat,
+.frag-popup {
+  border: 1px solid var(--rule-soft);
+  box-shadow: var(--shadow-md);
+}
+
+.frag-bubble {
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+.frag-mark {
+  background: var(--ink-3);
+}
+
+.frag-btn-brand {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+.frag-popup-head {
+  background: #1D201F;
+  color: #ECEEED;
+}
+
+.frag-popup-head em {
+  background: rgba(236, 238, 237, 0.14);
+  color: #ECEEED;
+}
+
+.frag-popup-search {
+  background: var(--bg-canvas);
+  border-color: var(--rule-soft);
+  color: var(--ink-3);
+}
+
+.frag-popup-item.is-active {
+  border-left: 2px solid var(--ink);
+  background: var(--bg-canvas);
+}
+
+.frag-popup-item b {
+  color: var(--ink);
+}
+
+.frag-src {
+  color: var(--ink-2);
+}
+
+.frag-src-blue {
+  color: var(--ink-3);
+}
+
+.frag-md {
+  background: #161817;
+  color: #ECEEED;
+  border: 1px solid rgba(20, 23, 22, 0.12);
+  box-shadow: var(--shadow-md);
+}
+
+.fm-row:first-child {
+  background: var(--bg-canvas);
+}
+
+.fm-dot {
+  background: var(--ink-3);
+}
+
+.fm-dot.d-claude {
+  background: #8C6D46;
+}
+
+.fm-dot.d-deepseek {
+  background: #4B6584;
+}
+
+.fm-q {
+  color: var(--ink-2);
+}
+
+.fm-save {
+  background: var(--bg-subtle);
+  color: var(--ink);
+  border: 1px solid var(--rule-soft);
+}
+
+/* Workspace Band */
+.band {
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.band-visual {
+  border: 1px solid var(--rule-soft);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Agent MCP Module */
+.mcp-section {
+  background: var(--bg-canvas);
+  border-top: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.mcp-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--rule-soft);
+  box-shadow: var(--shadow-sm);
+}
+
+.mcp-card:hover {
+  border-color: var(--rule);
+  box-shadow: var(--shadow-lift);
+}
+
+.mcp-card-frag {
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.mcp-code-box {
+  background: #161817;
+  color: #ECEEED;
+  border: 1px solid rgba(20, 23, 22, 0.12);
+  box-shadow: var(--shadow-md);
+}
+
+.mcp-code-head {
+  color: #828B86;
+  border-bottom-color: rgba(236, 238, 237, 0.10);
+}
+
+.mcp-code-badge {
+  background: rgba(236, 238, 237, 0.10);
+  color: #ECEEED;
+  border: 1px solid rgba(236, 238, 237, 0.16);
+}
+
+.mcp-recall-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--rule-soft);
+  box-shadow: var(--shadow-md);
+}
+
+.mcp-recall-top {
+  color: var(--ink);
+}
+
+.mcp-recall-top kbd,
+.mcp-kbd-row kbd {
+  background: var(--bg-subtle);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+.mcp-recall-item {
+  background: var(--bg-canvas);
+  border: 1px solid var(--rule-soft);
+  color: var(--ink);
+}
+
+.mcp-recall-item em {
+  color: var(--ink-3);
+}
+
+.mcp-kbd-chip {
+  color: var(--ink-3);
+}
+
+/* Video, Comparison & FAQ */
+.section-badge {
+  background: var(--bg-subtle);
+  color: var(--ink-2);
+  border: 1px solid var(--rule-soft);
+}
+
+.compare-col {
+  background: var(--bg-surface);
+  border: 1px solid var(--rule-soft);
+}
+
+.compare-col.is-muted {
+  background: transparent;
+}
+
+.compare-col.is-us {
+  border-color: var(--rule);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-lift);
+}
+
+.compare-col.is-us .compare-label {
+  color: var(--ink);
+  border-bottom-color: var(--rule);
+}
+
+.ci-no {
+  background: var(--bg-subtle);
+  color: var(--ink-faint);
+}
+
+.ci-yes {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+.faq-item {
+  background: var(--bg-surface);
+  border-color: var(--rule-soft);
+}
+
+.faq-item[open] summary,
+.faq-item summary:hover {
+  color: var(--ink);
+}
+
+.platform-pill {
+  background: var(--bg-surface);
+  border: 1px solid var(--rule);
+  color: var(--ink-2);
+}
+
+.platform-pill:hover {
+  background: var(--bg-subtle);
+  border-color: rgba(20, 23, 22, 0.28);
+  color: var(--ink);
+}
+
+/* Closing & Footer */
+.closing {
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--rule-soft);
+}
+
+.footer {
+  background: var(--bg-canvas);
+  border-top: 1px solid var(--rule-soft);
+}
+
+.footer a:hover {
+  color: var(--ink);
+}
+
+/* Survey / Feedback / Uninstall / Privacy / SEO Subpages */
+.survey-opt:hover,
+.survey-opt:has(input:checked) {
+  border-color: var(--ink);
+  background: var(--bg-subtle);
+}
+
+.survey-opt input,
+.platform-radio input {
+  accent-color: var(--ink);
+}
+
+.survey-note,
+.survey-done {
+  background: var(--bg-subtle);
+  color: var(--ink-2);
+  border-color: var(--rule-soft);
+}
+
+.seo-hero-badge,
+.article-badge,
+.tag-pill {
+  background: var(--bg-subtle) !important;
+  color: var(--ink-2) !important;
+  border-color: var(--rule-soft) !important;
+}
+
+/* Optional Dusk Dark Mode synced with charmlynn.github.io localStorage */
+html[data-theme="dark"] {
+  --bg-canvas: #161817;
+  --bg-surface: #1D201F;
+  --bg-subtle: #242826;
+  --bg-elevated: rgba(22, 24, 23, 0.92);
+  --ink: #ECEEED;
+  --ink-2: #A9B1AD;
+  --ink-3: #828B86;
+  --ink-faint: #58605C;
+  --primary: #ECEEED;
+  --primary-hover: #FFFFFF;
+  --primary-light: #242826;
+  --accent: #6EE7B7;
+  --bg: #161817;
+  --bg-alt: #1D201F;
+  --paper: #161817;
+  --panel: #242826;
+  --bg-card: #1D201F;
+  --text-main: #ECEEED;
+  --text-secondary: #A9B1AD;
+  --text-muted: #828B86;
+  --rule: rgba(236, 238, 237, 0.17);
+  --rule-soft: rgba(236, 238, 237, 0.085);
+  --border: rgba(236, 238, 237, 0.085);
+  --border-card: rgba(236, 238, 237, 0.085);
+}
+
+html[data-theme="dark"] .btn-nav-install,
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .hc-btn-brand,
+html[data-theme="dark"] .frag-btn-brand,
+html[data-theme="dark"] .ci-yes {
+  background: #ECEEED !important;
+  border-color: #ECEEED !important;
+  color: #141716 !important;
+}
+
+html[data-theme="dark"] .btn-nav-install:hover,
+html[data-theme="dark"] .btn-primary:hover {
+  background: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .btn-edge {
+  background: #1D201F;
+  color: #ECEEED !important;
+  border-color: rgba(236, 238, 237, 0.18);
+}
+
+html[data-theme="dark"] .btn-edge:hover {
+  background: #242826;
+}
+

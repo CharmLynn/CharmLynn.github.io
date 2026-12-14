@@ -10,6 +10,14 @@ const SITE_CONFIG = {
 };
 
 (function () {
+  // Sync theme preference with main site (charmlynn.github.io); strict default is Mineral Paper Light.
+  try {
+    const savedTheme = localStorage.getItem('charmlynn-theme');
+    document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
+  } catch (_) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+
   const params = new URLSearchParams(location.search);
   const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 
